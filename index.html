@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>T-Shirt Shop</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    .product { border: 1px solid #ccc; padding: 10px; margin: 10px; display: inline-block; width: 200px; }
+    img { width: 100%; }
+    button { background: black; color: white; padding: 10px; border: none; cursor: pointer; }
+  </style>
+</head>
+
+<body>
+
+<h1>My T-Shirt Shop</h1>
+<div id="products"></div>
+
+<script>
+fetch("PASTE_YOUR_SHEETDB_API_LINK_HERE")
+.then(res => res.json())
+.then(data => {
+  let output = "";
+  data.forEach(product => {
+    output += `
+      <div class="product">
+        <img src="${product.Image}">
+        <h3>${product.Name}</h3>
+        <p>₱${product.Price}</p>
+        <p>${product.Description}</p>
+        <a href="PASTE_YOUR_GOOGLE_FORM_LINK_HERE" target="_blank">
+          <button>Order Now</button>
+        </a>
+      </div>
+    `;
+  });
+  document.getElementById("products").innerHTML = output;
+});
+</script>
+
+</body>
+</html>
